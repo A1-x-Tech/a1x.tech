@@ -1,16 +1,16 @@
 ---
 // Страница документации MCP-сервера: обзор сервера или один инструмент.
-// Текст — из markdown-файла в public/ (src/lib/capabilities.mjs), обвязка — Starlight.
+// Текст — markdown из коллекции capabilities, то есть из репозитория сервера (src/lib/capabilities.mjs), обвязка — Starlight.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro'
 import { baseOf } from '../data/servers.mjs'
 import {
   descriptionOf,
   firstHeading,
-  readSource,
   renderBody,
   serverBySlug,
   shortTitle,
   sidebarFor,
+  sourceOf,
   ui,
 } from '../lib/capabilities.mjs'
 import ConnectServer from './ConnectServer.astro'
@@ -18,17 +18,19 @@ import ConnectServer from './ConnectServer.astro'
 interface Props {
   slug: string
   file: string
+  /** Все страницы этого сервера: для текста страницы и бокового меню. */
+  pages: { name: string; markdown: string }[]
 }
 
 const SITE = 'https://a1x.tech'
-const { slug, file } = Astro.props
+const { slug, file, pages } = Astro.props
 const server = serverBySlug(slug)!
 const lang = server.lang as 'ru' | 'en'
 const t = ui[lang]
 const base = baseOf(server)
 const isIndex = file === 'index'
 
-const markdown = readSource(server, file)
+const markdown = sourceOf(pages, file)
 const heading = firstHeading(markdown)
 const description = descriptionOf(markdown)
 const { html, headings } = renderBody(server, markdown)
@@ -73,7 +75,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [pag
       { tag: 'script', attrs: { type: 'application/ld+json' }, content: jsonLd },
     ],
   }}
-  sidebar={sidebarFor(lang, slug)}
+  sidebar={sidebarFor(lang, slug, pages)}
   headings={headings}
 >
   <ConnectServer

@@ -6,7 +6,7 @@ import { capabilityPaths } from '../../../lib/capabilities.mjs'
 export function getStaticPaths() {
   return capabilityPaths('en')
 }
-const { slug, file } = Astro.props
+const { slug, file, pages } = Astro.props
 ---
 
-<CapabilityPage slug={slug} file={file} />
+<CapabilityPage slug={slug} file={file} pages={pages} />
