@@ -1,0 +1,132 @@
+---
+title: "MCP servers and agent skills for real business systems"
+description: "A1 is an AI engineering company: open-source MCP servers for Yandex, Google, VK, Avito and Yango, agent skills for repeatable tasks, and AI adoption work."
+template: splash
+# Заголовок окна и текст для ссылок в соцсетях — как на прежнем сайте.
+head:
+  - tag: title
+    content: "A1 — MCP servers and agent skills for marketing, analytics and e-commerce"
+  - tag: meta
+    attrs: { property: og:title, content: "A1 — MCP servers and agent skills for marketing, analytics and e-commerce" }
+  - tag: meta
+    attrs: { name: twitter:title, content: "A1 — MCP servers and agent skills" }
+  - tag: meta
+    attrs: { name: twitter:description, content: "Open-source MCP servers and agent skills that connect AI agents to advertising, analytics and e-commerce systems. Open source, MIT, npm." }
+  - tag: script
+    attrs: { type: application/ld+json }
+    content: "{\"@context\": \"https://schema.org\", \"@type\": \"Organization\", \"name\": \"A1\", \"alternateName\": \"A1 x Tech\", \"description\": \"AI engineering company building MCP servers, agent skills and agent workflows.\", \"url\": \"https://a1x.tech/en/\", \"sameAs\": [\"https://github.com/A1-x-Tech\", \"https://github.com/askads\"]}"
+hero:
+  title: "MCP servers and agent skills for real business systems"
+  tagline: "We connect AI agents to advertising, analytics and e-commerce platforms — through MCP servers, agent skills and workflows. Open source, MIT-licensed, published to npm, with documentation in every repository."
+  actions:
+    - text: "Browse repositories"
+      link: "https://github.com/orgs/A1-x-Tech/repositories"
+      icon: github
+      variant: primary
+      attrs: { target: _blank, rel: noopener }
+    - text: "Docs and skills"
+      link: "#products"
+      icon: open-book
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkButton } from '@astrojs/starlight/components'
+import Kicker from '../../../components/landing/Kicker.astro'
+import GroupTitle from '../../../components/landing/GroupTitle.astro'
+import ProductGrid from '../../../components/landing/ProductGrid.astro'
+import Product from '../../../components/landing/Product.astro'
+import SkillCard from '../../../components/landing/SkillCard.astro'
+
+<Kicker>What we build</Kicker>
+
+<CardGrid>
+  <Card title="MCP servers">Structured access to external tools, data and services, with well-defined interfaces and predictable errors.</Card>
+  <Card title="Agent skills">An MCP server gives access; a skill gives the order of work: which steps and in what sequence.</Card>
+  <Card title="Agent workflows">Models, tools and business systems combined into a dependable end-to-end process that fits how a company already works.</Card>
+</CardGrid>
+
+<Kicker>Products</Kicker>
+
+<h2 id="products">MCP servers for Yandex, Yango, Google, VK and Avito</h2>
+
+Every server is its own repository with tests, an MIT license and an npm package. Works with Claude, Cursor, Codex and other AI clients. Each card opens the capability docs: one page per tool, with the code on GitHub.
+
+<GroupTitle count="08">Yandex</GroupTitle>
+
+<ProductGrid>
+  <Product title="Yandex Direct" href="/docs/yandex-direct/" repo="askads/mcp-yandex-direct">Search advertising: campaigns, ad groups, bids, ads and statistics.</Product>
+  <Product title="Yandex Metrica" href="/docs/yandex-metrica/" repo="askads/mcp-yandex-metrica">Web analytics: traffic, sources, on-site behaviour and goal conversions.</Product>
+  <Product title="Yandex Wordstat" href="/docs/yandex-wordstat/" repo="askads/mcp-yandex-wordstat">Search-query statistics: volumes, related phrases, trends and regions.</Product>
+  <Product title="Yandex Webmaster" href="https://github.com/askads/mcp-yandex-webmaster" repo="askads/mcp-yandex-webmaster">Indexing, search queries, sitemaps, site diagnostics and backlinks.</Product>
+  <Product title="Yandex Audience" href="/docs/yandex-audience/" repo="A1-x-Tech/mcp-yandex-audience">Segments, pixels and look-alike audiences for targeting.</Product>
+  <Product title="Yandex Merchants" href="/docs/yandex-merchants/" repo="A1-x-Tech/mcp-yandex-merchants">Feeds, product offers and prices in merchants.yandex.ru.</Product>
+  <Product title="Yandex Delivery" href="/docs/yandex-dostavka/" repo="A1-x-Tech/mcp-yandex-dostavka">Price calculation, delivery claims and shipment tracking.</Product>
+  <Product title="Yandex KIT" href="https://github.com/ztemerbekov/a1-yandex-kit-skills" repo="ztemerbekov/a1-yandex-kit-skills">A kit.yandex.ru store: catalog, orders, promotions and webhooks — an MCP server plus eleven skills.</Product>
+</ProductGrid>
+
+<GroupTitle count="02">Yango</GroupTitle>
+
+<ProductGrid>
+  <Product title="Yango Tech Retail" href="/en/docs/yango-retail/" repo="A1-x-Tech/mcp-yango-retail">Grocery retail: orders, products, prices, stocks and stores.</Product>
+  <Product title="Yango Delivery" href="/en/docs/yango-delivery/" repo="A1-x-Tech/mcp-yango-delivery">B2B express courier: price calculation, claims and tracking.</Product>
+</ProductGrid>
+
+<GroupTitle count="17">Google</GroupTitle>
+
+**A1 MCP** is the name Google shows on its consent screen when you connect one of these servers with the built-in sign-in. Tokens stay on your device; A1 receives nothing. [Privacy policy](/en/privacy/).
+
+<ProductGrid>
+  <Product title="Google Search Console" href="/en/docs/google-search-console/" repo="A1-x-Tech/mcp-google-search-console">Search analytics, sitemaps, URL inspection and site management.</Product>
+  <Product title="Google Merchant Center" href="/en/docs/google-merchants/" repo="A1-x-Tech/mcp-google-merchants">Products, data sources, promotions, price competitiveness and reports.</Product>
+  <Product title="Google Business Profile" href="/en/docs/google-business/" repo="A1-x-Tech/mcp-google-business">Locations, reviews, posts and performance metrics.</Product>
+  <Product title="Google Tag Manager" href="/en/docs/google-tagmanager/" repo="A1-x-Tech/mcp-google-tagmanager">Accounts, containers, workspaces, tags, triggers and variables (API v2).</Product>
+  <Product title="Google Forms" href="/en/docs/google-forms/" repo="A1-x-Tech/mcp-google-forms">Form creation, question management and response reading.</Product>
+  <Product title="Chrome UX Report" href="/en/docs/google-crux/" repo="A1-x-Tech/mcp-google-crux">Real-user Core Web Vitals (LCP, INP, CLS) and 40-week history for any origin.</Product>
+  <Product title="Google Docs" href="/en/docs/google-docs/" repo="A1-x-Tech/mcp-google-docs">Reading and editing documents: text, styles, tables, images and comments.</Product>
+  <Product title="Google Sheets" href="/en/docs/google-sheets/" repo="A1-x-Tech/mcp-google-sheets">Spreadsheets: reading and writing ranges, formatting, charts and sharing.</Product>
+  <Product title="Google Slides" href="/en/docs/google-slides/" repo="A1-x-Tech/mcp-google-slides">Presentations: slides, text, shapes, tables, speaker notes and export.</Product>
+  <Product title="Google Drive" href="/en/docs/google-drive/" repo="A1-x-Tech/mcp-google-drive">Files: search, upload, export, sharing and comments.</Product>
+  <Product title="Gmail" href="/en/docs/google-gmail/" repo="A1-x-Tech/mcp-google-gmail">Email: search, read and send messages, drafts and labels.</Product>
+  <Product title="Google Calendar" href="/en/docs/google-calendar/" repo="A1-x-Tech/mcp-google-calendar">Events, attendees, Google Meet, recurrence and free/busy status.</Product>
+  <Product title="Google Chat" href="/en/docs/google-chat/" repo="A1-x-Tech/mcp-google-chat">Spaces, messages, threads, reactions and memberships.</Product>
+  <Product title="Google Contacts" href="/en/docs/google-contacts/" repo="A1-x-Tech/mcp-google-contacts">Contacts and groups: search, create, update and batch operations.</Product>
+  <Product title="Google Tasks" href="/en/docs/google-tasks/" repo="A1-x-Tech/mcp-google-tasks">Task lists: due dates, notes, subtasks and completion tracking.</Product>
+  <Product title="Google Apps Script" href="/en/docs/google-apps-script/" repo="A1-x-Tech/mcp-google-apps-script">Script projects: code, versions, deployments and function runs.</Product>
+  <Product title="Google Custom Search" href="/en/docs/google-custom-search/" repo="A1-x-Tech/mcp-google-custom-search">Web and image search through a Programmable Search Engine.</Product>
+</ProductGrid>
+
+<GroupTitle count="02">VK and Avito</GroupTitle>
+
+<ProductGrid>
+  <Product title="VK Ads" href="https://github.com/askads/mcp-vk-ads" repo="askads/mcp-vk-ads">VK Ads campaigns, groups, ads and statistics.</Product>
+  <Product title="Avito Ads" href="/docs/avito-ads/" repo="A1-x-Tech/mcp-avito-ads">Campaigns, groups, bids, budgets, statistics and ORD contracts.</Product>
+</ProductGrid>
+
+<Kicker>Skills</Kicker>
+
+<h2 id="skills">Agent skill sets, by platform</h2>
+
+A skill is a written procedure: when it applies, what to read, what to change, and what never to touch without an explicit owner command. The agent runs it the same way every time.
+
+Skills ship as per-platform sets. Every set is its own repository: the skills themselves, what each one does, and how to install them.
+
+<ProductGrid>
+  <SkillCard title="Yandex KIT" count="11 skills" docs="https://github.com/ztemerbekov/a1-yandex-kit-skills/tree/main/skills" docsLabel="Documentation">A kit.yandex.ru store: catalog and prices, orders, promotions and promo codes, webhooks, catalog audit, launch readiness and daily operations.</SkillCard>
+  <SkillCard title="Yandex Direct" count="in progress">Campaigns, bids and ads: pre-launch checks, routine changes and performance reporting.</SkillCard>
+</ProductGrid>
+
+Up next: Metrica, Wordstat, VK Ads, Avito Ads and Google Search Console.
+
+<Kicker>AI adoption</Kicker>
+
+## First we work out where AI pays off
+
+We examine how a business unit works, which tools apply and what return to expect — before the time and budget go in. When the solution calls for an MCP server, a skill, a workflow or an integration, we build it ourselves.
+
+<Kicker>Contacts</Kicker>
+
+## Get in touch
+
+Planning an agent integration, or deciding where AI fits in your business? Message us on Telegram — name the system and the task up front.
+
+<LinkButton href="https://t.me/zaharleto" variant="primary" icon="telegram" iconPlacement="start" target="_blank" rel="noopener">Telegram</LinkButton>

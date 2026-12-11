@@ -1,0 +1,24 @@
+---
+// Кнопка языка в шапке: «English» на русской странице, «Русский» на английской. Стоит на месте списка Starlight.
+// Ведёт на ту же страницу на другом языке. Вид кнопки — в src/styles/header.css.
+// Кнопка есть только у страниц, которые есть на обоих языках: главная и политика конфиденциальности.
+// Документация каждого сервера написана на одном языке, перевода нет: там кнопка вела бы на несуществующую страницу.
+// Страница 404 одна на оба языка.
+import { isCapabilityPage } from '../lib/routes.mjs'
+
+const { id, locale } = Astro.locals.starlightRoute
+const path = Astro.url.pathname
+const target =
+  locale === 'en'
+    ? { href: path.replace(/^\/en(\/|$)/, '/'), lang: 'ru', label: 'Русский' }
+    : { href: `/en${path}`, lang: 'en', label: 'English' }
+const show = !isCapabilityPage(id) && id !== '404'
+---
+
+{
+  show && (
+    <a class="header-chip" href={target.href} hreflang={target.lang} lang={target.lang}>
+      {target.label}
+    </a>
+  )
+}

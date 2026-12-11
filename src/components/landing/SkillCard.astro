@@ -1,0 +1,63 @@
+---
+// Карточка набора скилов на главной: название, число скилов, описание и ссылка на документацию, если она есть.
+import { Badge, Icon } from '@astrojs/starlight/components'
+
+interface Props {
+  title: string
+  count: string
+  docs?: string
+  docsLabel?: string
+}
+const { title, count, docs, docsLabel } = Astro.props
+---
+
+<div class="skill">
+  <span class="skill__head">
+    <span class="skill__title">{title}</span>
+    <Badge text={count} variant="default" />
+  </span>
+  <span class="skill__body"><slot /></span>
+  {
+    docs && (
+      <a class="skill__docs" href={docs} target="_blank" rel="noopener">
+        {docsLabel}
+        <Icon name="external" size="1rem" />
+      </a>
+    )
+  }
+</div>
+
+<style>
+  /* Карточка — как карточка сервера: прозрачная, с тонкой рамкой, без тени. */
+  .skill {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--a1-card-line);
+    border-radius: var(--a1-radius);
+  }
+  .skill__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .skill__title {
+    color: var(--sl-color-white);
+    font-size: var(--sl-text-lg);
+    font-weight: 600;
+    line-height: var(--sl-line-height-headings);
+  }
+  .skill__body {
+    flex-grow: 1;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+  }
+  .skill__docs {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: var(--sl-text-sm);
+  }
+</style>

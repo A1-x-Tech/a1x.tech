@@ -1,0 +1,14 @@
+/* Главная. У неё нет бокового меню, и Starlight отдаёт тексту всю ширину страницы — 1080 px.
+   Абзацы и заголовки держат ширину текста остальных страниц — 720 px; карточки серверов и скилов идут на всю ширину. */
+[data-has-hero] .sl-markdown-content > :where(p, ul, ol, .sl-heading-wrapper) {
+  max-width: 45rem;
+}
+
+/* Карточки «Что мы делаем» — как карточки серверов и скилов: прозрачные, с тонкой рамкой, скруглённые, с тем же отступом.
+   Starlight ставит серую рамку с прямыми углами, заливку фона и отступ до 40 px. */
+[data-has-hero] .card {
+  padding: 1.25rem;
+  border-color: var(--a1-card-line);
+  border-radius: var(--a1-radius);
+  background-color: transparent;
+}

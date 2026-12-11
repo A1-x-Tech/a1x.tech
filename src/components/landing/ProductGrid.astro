@@ -1,0 +1,14 @@
+---
+// Сетка карточек серверов и наборов скилов на главной.
+---
+
+<div class="product-grid not-content"><slot /></div>
+
+<style>
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+</style>

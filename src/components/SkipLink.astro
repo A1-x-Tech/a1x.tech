@@ -1,0 +1,11 @@
+---
+// Ссылка «Перейти к содержимому» из Starlight и запасная картинка счётчика Яндекс Метрики для браузеров без JavaScript.
+// Картинка стоит в начале тела страницы: в <head> тег <img> ставить нельзя.
+import Default from '@astrojs/starlight/components/SkipLink.astro'
+import { metrikaId } from '../data/metrika.mjs'
+---
+
+<Default />
+<noscript
+  ><div><img src={`https://mc.yandex.ru/watch/${metrikaId}`} style="position:absolute; left:-9999px;" alt="" /></div></noscript
+>
