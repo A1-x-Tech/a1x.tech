@@ -1,0 +1,252 @@
+/* Кнопки шапки: значки GitHub и Telegram, выбор темы и кнопка языка справа, на узком экране — кнопка выдвижного меню.
+   На узком экране значки и выбор темы стоят внизу выдвижного меню, а кнопка языка остаётся в шапке.
+   Разметка — в src/components/ThemeSelect.astro и src/components/LanguageSelect.astro. */
+
+/* Тёмная тема. */
+:root {
+  /* Текст кнопки языка. */
+  --a1-chip-text: #faf5f2;
+  /* Заливка кнопок под курсором. */
+  --a1-chip-fill-hover: rgb(255 255 255 / 0.1);
+  /* Круглая кнопка выбора темы: заливка, значок, значок под курсором. */
+  --a1-round-fill: rgb(255 255 255 / 0.1);
+  --a1-round-icon: #d5d0ce;
+  --a1-round-icon-hover: #f5f0ee;
+  /* Меню выбора темы. */
+  --a1-menu-fill: #110c0a;
+  --a1-menu-shadow: none;
+  /* Три значка в ряд: рамка, выбранный значок и его подложка, остальные значки. */
+  --a1-switch-line: rgb(255 255 255 / 0.07);
+  --a1-switch-on-fill: #1e1916;
+  --a1-switch-on: #e6e0de;
+  --a1-switch-off: #77726f;
+}
+/* Светлая тема. */
+:root[data-theme='light'] {
+  --a1-chip-text: #2d2725;
+  --a1-chip-fill-hover: rgb(17 12 10 / 0.1);
+  --a1-round-fill: rgb(45 39 37 / 0.04);
+  --a1-round-icon: #57524f;
+  --a1-round-icon-hover: #2d2725;
+  --a1-menu-fill: #ffffff;
+  --a1-menu-shadow: 0 20px 25px -5px rgb(119 114 111 / 0.05), 0 8px 10px -6px rgb(119 114 111 / 0.05);
+  --a1-switch-line: rgb(230 224 222 / 0.7);
+  --a1-switch-on-fill: rgb(230 224 222 / 0.5);
+  --a1-switch-on: #57524f;
+  --a1-switch-off: #a6a09e;
+}
+
+/* Между кнопками шапки 8 px; линии между ними нет. Starlight ставит линию после значков соцсетей. */
+header .right-group,
+header .social-icons {
+  gap: 0.5rem;
+}
+header .social-icons::after {
+  content: none;
+}
+
+/* Кнопка языка: «English» на русской странице, «Русский» на английской. Заливка — как у поля поиска в шапке. */
+.header-chip {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--a1-radius);
+  background-color: var(--a1-field-fill);
+  color: var(--a1-chip-text);
+  font-size: var(--sl-text-sm);
+  font-weight: 500;
+  line-height: 1.25rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.header-chip:hover {
+  background-color: var(--a1-chip-fill-hover);
+}
+
+/* Значки тем. */
+a1-theme {
+  display: block;
+}
+a1-theme .theme-icon {
+  display: block;
+  font-size: 1rem;
+}
+
+/* Выбор темы в шапке: круглая кнопка, на ней значок выбранной темы. */
+a1-theme .theme-menu {
+  position: relative;
+}
+a1-theme .theme-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999rem;
+  background-color: var(--a1-round-fill);
+  color: var(--a1-round-icon);
+  cursor: pointer;
+}
+a1-theme .theme-trigger:hover {
+  color: var(--a1-round-icon-hover);
+}
+a1-theme .theme-trigger .theme-icon {
+  display: none;
+}
+a1-theme[data-pref='auto'] .theme-trigger .theme-icon-auto,
+a1-theme[data-pref='light'] .theme-trigger .theme-icon-light,
+a1-theme[data-pref='dark'] .theme-trigger .theme-icon-dark {
+  display: block;
+}
+
+/* Меню: под кнопкой, правым краем по её правому краю. */
+a1-theme .theme-list {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(100% + 0.125rem);
+  inset-inline-end: 0;
+  min-width: 8rem;
+  padding: 0.25rem;
+  border: 1px solid var(--a1-field-line);
+  border-radius: var(--a1-radius-media);
+  background-color: var(--a1-menu-fill);
+  box-shadow: var(--a1-menu-shadow);
+}
+a1-theme .theme-list[hidden] {
+  display: none;
+}
+a1-theme .theme-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: var(--a1-radius);
+  background-color: transparent;
+  color: var(--sl-color-gray-1);
+  font-size: var(--sl-text-sm);
+  line-height: 1.25rem;
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+}
+a1-theme .theme-item:hover {
+  background-color: var(--a1-field-fill);
+}
+a1-theme .theme-item:focus-visible {
+  background-color: var(--a1-row-hover);
+  outline-offset: -2px;
+}
+/* Выбранный пункт: цвет акцента и галочка справа. */
+a1-theme .theme-item[aria-checked='true'] {
+  color: var(--a1-accent);
+  font-weight: 500;
+}
+a1-theme .theme-check {
+  margin-inline-start: auto;
+  font-size: 0.875rem;
+  visibility: hidden;
+}
+a1-theme .theme-item[aria-checked='true'] .theme-check {
+  visibility: visible;
+}
+
+/* Низ выдвижного меню: значки слева, выбор темы справа, на одной высоте. */
+.mobile-preferences {
+  align-items: center;
+}
+
+/* Выбор темы внизу выдвижного меню: три значка в ряд, выбранный — на подложке. В шапке этого ряда нет. */
+a1-theme .theme-switch {
+  display: none;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 0.125rem;
+  height: 2.375rem;
+  padding: 0 0.25rem;
+  border: 1px solid var(--a1-switch-line);
+  border-radius: 999rem;
+}
+.mobile-preferences a1-theme .theme-menu {
+  display: none;
+}
+.mobile-preferences a1-theme .theme-switch {
+  display: flex;
+}
+a1-theme .theme-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999rem;
+  background-color: transparent;
+  color: var(--a1-switch-off);
+  cursor: pointer;
+}
+a1-theme .theme-option .theme-icon {
+  font-size: 0.875rem;
+}
+a1-theme .theme-option[aria-pressed='true'] {
+  background-color: var(--a1-switch-on-fill);
+  color: var(--a1-switch-on);
+}
+
+/* Кнопка выдвижного меню на узком экране: круглая, в том же виде, что кнопка выбора темы в шапке.
+   Пока меню открыто, она выглядит как выбранный значок в ряду выбора темы внизу этого меню.
+   Свойство display здесь не задаётся: им Starlight прячет кнопку на широком экране и при печати. */
+:root {
+  --sl-menu-button-size: 1.875rem;
+}
+.sl-menu-button {
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 999rem;
+  background-color: var(--a1-round-fill);
+  color: var(--a1-round-icon);
+  box-shadow: none;
+}
+.sl-menu-button:hover {
+  color: var(--a1-round-icon-hover);
+}
+.sl-menu-button:has(~ :popover-open) {
+  background-color: var(--a1-switch-on-fill);
+  color: var(--a1-switch-on);
+}
+
+/* Значки GitHub и Telegram — цвета значка на кнопке выбора темы. Starlight красит их акцентом. */
+.social-icons a {
+  color: var(--a1-round-icon);
+}
+.social-icons a:hover {
+  color: var(--a1-round-icon-hover);
+}
+
+/* Логотип в шапке. Starlight тянет картинку на всю высоту шапки; здесь она ниже — по высоте букв названия. */
+.site-title img {
+  height: 1.75rem;
+}
+
+/* Узкий экран: кнопка языка остаётся в шапке справа, рядом с поиском, — как переключатель RU/EN на прежнем сайте.
+   Starlight прячет на узком экране всю правую часть шапки; здесь из неё видна только кнопка языка.
+   Внизу выдвижного меню кнопки языка нет: она уже в шапке. */
+@media (max-width: 49.99rem) {
+  header .title-wrapper {
+    margin-inline-end: auto;
+  }
+  header .right-group:has(.header-chip) {
+    display: flex;
+  }
+  header .right-group > :not(.header-chip) {
+    display: none;
+  }
+  .mobile-preferences .header-chip {
+    display: none;
+  }
+}

@@ -1,0 +1,31 @@
+/* Кнопки в тексте страниц и кнопка «На этой странице» на телефоне — одного размера на любой ширине,
+   как кнопка среднего размера в дизайн-системе GitHub (Primer): высота 32 px, отступы по бокам 12 px,
+   шрифт 14 px, расстояние до значка 8 px. Скругление — в radius.css.
+   У кнопки Starlight настройки размера нет: на широком экране она сама становится крупнее.
+   Кнопки на главной стоят вне текста страницы, их правило не трогает. */
+.sl-markdown-content .sl-link-button,
+mobile-starlight-toc .toggle {
+  min-height: 2rem;
+  padding: 0.3125rem 0.75rem;
+  gap: 0.5rem;
+  font-size: var(--sl-text-sm);
+  line-height: 1.25;
+}
+/* Значок получает размер 1.5rem в самой разметке; здесь он уменьшен под текст кнопки. */
+.sl-markdown-content .sl-link-button svg {
+  font-size: 1rem;
+}
+/* Название раздела рядом с кнопкой «На этой странице» — тем же шрифтом, что и кнопка. */
+mobile-starlight-toc summary {
+  font-size: var(--sl-text-sm);
+}
+
+/* Несколько кнопок в ряд: на узком экране они переносятся и не слипаются. */
+.sl-markdown-content .button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+}
+.sl-markdown-content .button-row .sl-link-button {
+  margin: 0;
+}

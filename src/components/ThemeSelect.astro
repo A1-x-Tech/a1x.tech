@@ -1,0 +1,148 @@
+---
+// Выбор темы оформления: системная, светлая, тёмная. Стоит на месте списка Starlight.
+// В шапке — круглая кнопка со значком выбранной темы, по нажатию открывается меню из трёх пунктов.
+// Внизу выдвижного меню на узком экране — три значка в ряд: меню там закрыла бы прокрутка.
+// Оба вида лежат в разметке рядом; какой показывать, решает src/styles/header.css.
+// Выбор хранится там же, где его хранит Starlight: ключ starlight-theme, значения light, dark или пустая строка.
+import { Icon } from '@astrojs/starlight/components'
+
+const t = Astro.locals.t
+const options = [
+  { value: 'auto', label: t('themeSelect.auto'), icon: 'laptop' },
+  { value: 'light', label: t('themeSelect.light'), icon: 'sun' },
+  { value: 'dark', label: t('themeSelect.dark'), icon: 'moon' },
+] as const
+---
+
+<a1-theme data-pref="auto">
+  <div class="theme-menu">
+    <button type="button" class="theme-trigger" aria-haspopup="menu" aria-expanded="false" aria-label={t('themeSelect.accessibleLabel')}>
+      {options.map((option) => <Icon name={option.icon} class={`theme-icon theme-icon-${option.value}`} />)}
+    </button>
+    <div class="theme-list" role="menu" aria-label={t('themeSelect.accessibleLabel')} hidden>
+      {
+        options.map((option) => (
+          <button type="button" class="theme-item" role="menuitemradio" aria-checked="false" data-theme-value={option.value}>
+            <Icon name={option.icon} class="theme-icon" />
+            <span>{option.label}</span>
+            <Icon name="approve-check" class="theme-check" />
+          </button>
+        ))
+      }
+    </div>
+  </div>
+  <div class="theme-switch" role="group" aria-label={t('themeSelect.accessibleLabel')}>
+    {
+      options.map((option) => (
+        <button type="button" class="theme-option" aria-pressed="false" aria-label={option.label} data-theme-value={option.value}>
+          <Icon name={option.icon} class="theme-icon" />
+        </button>
+      ))
+    }
+  </div>
+</a1-theme>
+
+{/* Выбранная тема отмечается до первой отрисовки, без ожидания основного скрипта. */}
+<script is:inline>
+  ;(() => {
+    const stored = typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme')
+    const pref = stored === 'light' || stored === 'dark' ? stored : 'auto'
+    document.querySelectorAll('a1-theme').forEach((picker) => {
+      picker.dataset.pref = pref
+      picker.querySelectorAll('[data-theme-value]').forEach((button) => {
+        const chosen = String(button.dataset.themeValue === pref)
+        button.setAttribute(button.hasAttribute('aria-pressed') ? 'aria-pressed' : 'aria-checked', chosen)
+      })
+    })
+  })()
+</script>
+
+<script>
+  type Pref = 'auto' | 'light' | 'dark'
+
+  const storageKey = 'starlight-theme'
+  const parse = (value: unknown): Pref => (value === 'light' || value === 'dark' ? value : 'auto')
+  const load = (): Pref => parse(typeof localStorage !== 'undefined' && localStorage.getItem(storageKey))
+  const system = (): 'light' | 'dark' => (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+
+  /** Применить выбор: тема страницы и отметки во всех копиях выбора на странице. */
+  function apply(pref: Pref): void {
+    document.documentElement.dataset.theme = pref === 'auto' ? system() : pref
+    document.querySelectorAll<HTMLElement>('a1-theme').forEach((picker) => {
+      picker.dataset.pref = pref
+      picker.querySelectorAll<HTMLElement>('[data-theme-value]').forEach((button) => {
+        const chosen = String(button.dataset.themeValue === pref)
+        button.setAttribute(button.hasAttribute('aria-pressed') ? 'aria-pressed' : 'aria-checked', chosen)
+      })
+    })
+  }
+
+  function store(pref: Pref): void {
+    if (typeof localStorage !== 'undefined') localStorage.setItem(storageKey, pref === 'auto' ? '' : pref)
+  }
+
+  // Системная тема изменилась: страница идёт за ней, пока выбрана «Авто».
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+    if (load() === 'auto') apply('auto')
+  })
+
+  class A1Theme extends HTMLElement {
+    constructor() {
+      super()
+      const trigger = this.querySelector<HTMLButtonElement>('.theme-trigger')!
+      const list = this.querySelector<HTMLElement>('.theme-list')!
+      const items = [...list.querySelectorAll<HTMLButtonElement>('.theme-item')]
+
+      apply(load())
+
+      const onOutside = (event: MouseEvent) => {
+        if (!this.contains(event.target as Node)) close()
+      }
+      const open = () => {
+        list.hidden = false
+        trigger.setAttribute('aria-expanded', 'true')
+        ;(items.find((item) => item.getAttribute('aria-checked') === 'true') ?? items[0])?.focus()
+        document.addEventListener('click', onOutside)
+      }
+      const close = (returnFocus = false) => {
+        list.hidden = true
+        trigger.setAttribute('aria-expanded', 'false')
+        document.removeEventListener('click', onOutside)
+        if (returnFocus) trigger.focus()
+      }
+
+      trigger.addEventListener('click', () => (list.hidden ? open() : close()))
+
+      this.querySelectorAll<HTMLButtonElement>('[data-theme-value]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const pref = parse(button.dataset.themeValue)
+          store(pref)
+          apply(pref)
+          if (!list.hidden) close(true)
+        })
+      })
+
+      // Стрелки ходят по пунктам, Tab закрывает меню.
+      list.addEventListener('keydown', (event) => {
+        const index = items.indexOf(document.activeElement as HTMLButtonElement)
+        const move = (to: number) => {
+          event.preventDefault()
+          items[(to + items.length) % items.length]?.focus()
+        }
+        if (event.key === 'ArrowDown') move(index + 1)
+        else if (event.key === 'ArrowUp') move(index - 1)
+        else if (event.key === 'Home') move(0)
+        else if (event.key === 'End') move(items.length - 1)
+        else if (event.key === 'Tab') close()
+      })
+      // Escape закрывает меню и не доходит до выдвижного меню сайта, которое закрывается той же клавишей.
+      this.addEventListener('keyup', (event) => {
+        if (event.key === 'Escape' && !list.hidden) {
+          event.stopPropagation()
+          close(true)
+        }
+      })
+    }
+  }
+  customElements.define('a1-theme', A1Theme)
+</script>

@@ -1,0 +1,19 @@
+---
+// Подпись раздела главной над заголовком: «Продукты», «Скилы», «Контакты».
+---
+
+<p class="kicker not-content"><slot /></p>
+
+<style>
+  .kicker {
+    margin-top: 3rem;
+    color: var(--sl-color-text-accent);
+    font-size: var(--sl-text-sm);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .kicker + :global(*) {
+    margin-top: 0.5rem;
+  }
+</style>

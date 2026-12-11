@@ -1,0 +1,86 @@
+---
+// Страница документации MCP-сервера: обзор сервера или один инструмент.
+// Текст — из markdown-файла в public/ (src/lib/capabilities.mjs), обвязка — Starlight.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro'
+import { baseOf } from '../data/servers.mjs'
+import {
+  descriptionOf,
+  firstHeading,
+  readSource,
+  renderBody,
+  serverBySlug,
+  shortTitle,
+  sidebarFor,
+  ui,
+} from '../lib/capabilities.mjs'
+import ConnectServer from './ConnectServer.astro'
+
+interface Props {
+  slug: string
+  file: string
+}
+
+const SITE = 'https://a1x.tech'
+const { slug, file } = Astro.props
+const server = serverBySlug(slug)!
+const lang = server.lang as 'ru' | 'en'
+const t = ui[lang]
+const base = baseOf(server)
+const isIndex = file === 'index'
+
+const markdown = readSource(server, file)
+const heading = firstHeading(markdown)
+const description = descriptionOf(markdown)
+const { html, headings } = renderBody(server, markdown)
+const path = isIndex ? `${base}/` : `${base}/${file}/`
+const mdPath = `${base}/${file}.md`
+const name = server.name[lang]
+
+// Разметка для поисковиков — та же, что на прежнем сайте: статья или страница-каталог и навигационная цепочка.
+const crumbs = [
+  { name: 'A1', path: t.home },
+  ...(isIndex ? [{ name }] : [{ name, path: `${base}/` }, { name: shortTitle(heading) }]),
+]
+const breadcrumbList = {
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map((crumb, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: crumb.name,
+    ...(crumb.path ? { item: SITE + crumb.path } : {}),
+  })),
+}
+const page = isIndex
+  ? { '@type': 'CollectionPage', name: heading, description, inLanguage: lang, url: SITE + path }
+  : {
+      '@type': 'TechArticle',
+      headline: heading,
+      description,
+      inLanguage: lang,
+      mainEntityOfPage: SITE + path,
+      publisher: { '@type': 'Organization', name: 'A1', url: SITE + '/' },
+    }
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [page, breadcrumbList] }).replace(/</g, '\\u003c')
+---
+
+<StarlightPage
+  frontmatter={{
+    title: heading,
+    description,
+    head: [
+      { tag: 'link', attrs: { rel: 'alternate', type: 'text/markdown', href: mdPath, title: 'Markdown' } },
+      { tag: 'meta', attrs: { property: 'og:type', content: isIndex ? 'website' : 'article' } },
+      { tag: 'script', attrs: { type: 'application/ld+json' }, content: jsonLd },
+    ],
+  }}
+  sidebar={sidebarFor(lang, slug)}
+  headings={headings}
+>
+  <ConnectServer
+    title={t.ctaTitle(name)}
+    body={t.ctaBody}
+    github={`https://github.com/${server.repo}`}
+    githubLabel={t.ctaGithub}
+  />
+  <Fragment set:html={html} />
+</StarlightPage>

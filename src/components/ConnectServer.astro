@@ -1,0 +1,48 @@
+---
+// Плашка «Подключить MCP-сервер» вверху страницы документации, над текстом, — как на прежнем сайте.
+import { LinkButton } from '@astrojs/starlight/components'
+
+interface Props {
+  title: string
+  body: string
+  github: string
+  githubLabel: string
+}
+const { title, body, github, githubLabel } = Astro.props
+---
+
+<aside class="connect not-content">
+  <p class="connect__title">{title}</p>
+  <p class="connect__body">{body}</p>
+  <div class="connect__actions">
+    <LinkButton href={github} icon="github" iconPlacement="start" target="_blank" rel="noopener">{githubLabel}</LinkButton>
+    <LinkButton href="https://t.me/zaharleto" variant="secondary" icon="telegram" iconPlacement="start" target="_blank" rel="noopener"
+      >Telegram</LinkButton
+    >
+  </div>
+</aside>
+
+<style>
+  /* Плашка — как карточки на главной: прозрачная, с тонкой рамкой. */
+  .connect {
+    margin-bottom: 2rem;
+    padding: 1.25rem;
+    border: 1px solid var(--a1-card-line);
+    border-radius: var(--a1-radius);
+  }
+  .connect__title {
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+  .connect__body {
+    margin-top: 0.25rem;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+  }
+  .connect__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+</style>

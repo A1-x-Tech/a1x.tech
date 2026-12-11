@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://a1x.tech/sitemap.xml
+Sitemap: https://a1x.tech/sitemap-docs.xml
