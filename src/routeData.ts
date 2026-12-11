@@ -1,6 +1,6 @@
 // Что страница отдаёт поисковикам и мессенджерам сверх стандартного набора Starlight.
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data'
-import { isCapabilityPage, isHome } from './lib/routes.mjs'
+import { isCapabilityPage, isHome, isPrivacy } from './lib/routes.mjs'
 
 const SITE = 'https://a1x.tech'
 
@@ -43,6 +43,7 @@ export const onRequest = defineRouteMiddleware((context) => {
   const lang = route.lang === 'en' ? 'en' : 'ru'
   const own = BY_LANG[lang]
   const head = route.head
+  const meta = (key: string) => route.head.find((tag) => tag.tag === 'meta' && (tag.attrs?.property === key || tag.attrs?.name === key))
 
   // Документация сервера есть на одном языке: ссылки «эта же страница на другом языке» Starlight ставит на несуществующий адрес — убираем.
   if (isCapabilityPage(id)) {
@@ -54,7 +55,24 @@ export const onRequest = defineRouteMiddleware((context) => {
     if (tag.tag === 'link' && tag.attrs?.rel === 'sitemap') tag.attrs.href = '/sitemap.xml'
   }
 
-  const ogLocale = route.head.find((tag) => tag.tag === 'meta' && tag.attrs?.property === 'og:locale')
+  // Страница 404 одна на оба языка и в поиск не попадает: noindex, без своего адреса и языковых пар, как на прежнем сайте.
+  if (id === '404') {
+    route.head = route.head.filter(
+      (tag) =>
+        !(tag.tag === 'link' && (tag.attrs?.rel === 'canonical' || tag.attrs?.rel === 'alternate')) &&
+        !(tag.tag === 'meta' && tag.attrs?.property === 'og:url'),
+    )
+    const robots = meta('robots')
+    if (robots?.attrs) robots.attrs.content = 'noindex, follow'
+    return
+  }
+
+  // Заголовок для соцсетей — тот же, что в окне браузера, с « | A1», как на прежнем сайте.
+  const title = route.head.find((tag) => tag.tag === 'title')?.content
+  const ogTitle = meta('og:title')
+  if (title && ogTitle?.attrs) ogTitle.attrs.content = title
+
+  const ogLocale = meta('og:locale')
   if (ogLocale?.attrs) ogLocale.attrs.content = own.locale
 
   route.head.push(
@@ -63,12 +81,36 @@ export const onRequest = defineRouteMiddleware((context) => {
     { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
   )
 
-  if (isHome(id)) {
-    const ogType = route.head.find((tag) => tag.tag === 'meta' && tag.attrs?.property === 'og:type')
+  // Главная и политика — страницы сайта, а не статьи.
+  if (isHome(id) || isPrivacy(id)) {
+    const ogType = meta('og:type')
     if (ogType?.attrs) ogType.attrs.content = 'website'
+  }
+
+  if (isHome(id)) {
     route.head.push(
       { tag: 'meta', attrs: { property: 'og:locale:alternate', content: own.alternate } },
       { tag: 'meta', attrs: { name: 'twitter:image', content: SITE + own.image } },
     )
+  }
+
+  // Разметка политики для поисковиков — как на прежнем сайте: страница и цепочка «A1 → Политика».
+  if (isPrivacy(id)) {
+    const { title: name, description } = route.entry.data
+    const url = route.head.find((tag) => tag.tag === 'link' && tag.attrs?.rel === 'canonical')?.attrs?.href
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'WebPage', name, description, inLanguage: lang, url },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'A1', item: SITE + (lang === 'en' ? '/en/' : '/') },
+            { '@type': 'ListItem', position: 2, name },
+          ],
+        },
+      ],
+    }
+    route.head.push({ tag: 'script', attrs: { type: 'application/ld+json' }, content: JSON.stringify(jsonLd).replace(/</g, '\\u003c') })
   }
 })
