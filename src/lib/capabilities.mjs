@@ -1,18 +1,15 @@
 // Страницы документации MCP-серверов: /docs/<сервер>/… и /en/docs/<сервер>/….
 //
-// Источник страницы — markdown-файл в public/: public/docs/<сервер>/<инструмент>.md, у обзора сервера — index.md.
-// Этот же файл сайт отдаёт как .md-копию страницы, байт в байт.
+// Источник страницы — markdown из коллекции capabilities: файл docs/capabilities/<инструмент>.md репозитория сервера,
+// у обзора сервера — index.md (загрузчик — src/lib/docs-loader.mjs). Этот же текст сайт отдаёт как .md-копию страницы.
 //
 // Markdown здесь узкий, как в каталогах docs/capabilities репозиториев серверов: заголовки # и ##, абзацы,
 // плоские списки «- », однострочные цитаты «> », таблицы, `код`, **жирный**, [ссылки](…) и <code>…</code>.
 // Одиночные * и _ — буквальные, < в тексте — текст. Поэтому разбор свой, а не общий markdown Astro:
 // общий сделал бы из "*store*" курсив, а из <…> — тег.
-import { readdirSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { getCollection } from 'astro:content'
 import GithubSlugger from 'github-slugger'
 import { baseOf, groups, servers } from '../data/servers.mjs'
-
-const PUBLIC = join(process.cwd(), 'public')
 
 /** Подписи обвязки страницы на языке документации сервера. */
 export const ui = {
@@ -36,28 +33,39 @@ export const ui = {
   },
 }
 
-// ── Файлы ────────────────────────────────────────────────────────────────────
+// ── Страницы ─────────────────────────────────────────────────────────────────
 
-/** Имена файлов сервера без .md: 'index' и инструменты по алфавиту. */
-function filesOf(server) {
-  return readdirSync(join(PUBLIC, baseOf(server)))
-    .filter((name) => name.endsWith('.md'))
-    .map((name) => name.slice(0, -3))
-    .sort()
+/** Документация всех серверов: slug → страницы { name, markdown, date }, обзор — name 'index', остальные по алфавиту. */
+export async function docsBySlug() {
+  const entries = await getCollection('capabilities')
+  return new Map(entries.map((entry) => [entry.id, entry.data.pages]))
 }
 
-export function readSource(server, file) {
-  return readFileSync(join(PUBLIC, baseOf(server), `${file}.md`), 'utf8')
-}
+/** Текст страницы сервера по её имени. */
+export const sourceOf = (pages, name) => pages.find((page) => page.name === name).markdown
 
-/** Пути для getStaticPaths: «сервер» для обзора и «сервер/инструмент» для страницы инструмента. */
-export function capabilityPaths(lang) {
+/** Пути для getStaticPaths страниц: «сервер» для обзора и «сервер/инструмент» для страницы инструмента. */
+export async function capabilityPaths(lang) {
+  const docs = await docsBySlug()
   return servers
     .filter((server) => server.lang === lang)
     .flatMap((server) =>
-      filesOf(server).map((file) => ({
-        params: { path: file === 'index' ? server.slug : `${server.slug}/${file}` },
-        props: { slug: server.slug, file },
+      docs.get(server.slug).map((page) => ({
+        params: { path: page.name === 'index' ? server.slug : `${server.slug}/${page.name}` },
+        props: { slug: server.slug, file: page.name, pages: docs.get(server.slug) },
+      })),
+    )
+}
+
+/** Пути для getStaticPaths .md-копий: «сервер/index» и «сервер/инструмент». */
+export async function markdownPaths(lang) {
+  const docs = await docsBySlug()
+  return servers
+    .filter((server) => server.lang === lang)
+    .flatMap((server) =>
+      docs.get(server.slug).map((page) => ({
+        params: { path: `${server.slug}/${page.name}` },
+        props: { markdown: page.markdown },
       })),
     )
 }
@@ -217,11 +225,11 @@ export function descriptionOf(markdown, limit = 300) {
  * Разделы обзора сервера с его инструментами: заголовки ## и ссылки ./инструмент.md под ними.
  * Инструменты, которых в обзоре нет, — в разделе «Другие инструменты».
  */
-function sectionsOf(server, lang) {
+function sectionsOf(server, lang, pages) {
   const sections = []
   let current
   const listed = new Set()
-  for (const line of readSource(server, 'index').split('\n')) {
+  for (const line of sourceOf(pages, 'index').split('\n')) {
     if (line.startsWith('## ')) {
       current = { label: plain(line.slice(3)), items: [] }
       sections.push(current)
@@ -233,11 +241,11 @@ function sectionsOf(server, lang) {
       listed.add(link[2])
     }
   }
-  const rest = filesOf(server).filter((file) => file !== 'index' && !listed.has(file))
+  const rest = pages.map((page) => page.name).filter((file) => file !== 'index' && !listed.has(file))
   if (rest.length) {
     sections.push({
       label: ui[lang].other,
-      items: rest.map((file) => ({ label: shortTitle(firstHeading(readSource(server, file))), link: `${baseOf(server)}/${file}/` })),
+      items: rest.map((file) => ({ label: shortTitle(firstHeading(sourceOf(pages, file))), link: `${baseOf(server)}/${file}/` })),
     })
   }
   return sections.filter((section) => section.items.length)
@@ -245,9 +253,9 @@ function sectionsOf(server, lang) {
 
 /**
  * Меню всего сайта: группы серверов, как на главной. Если открыта документация сервера,
- * его пункт раскрыт: обзор и инструменты по разделам обзора.
+ * его пункт раскрыт: обзор и инструменты по разделам обзора. pages — страницы открытого сервера.
  */
-export function sidebarFor(lang, openSlug) {
+export function sidebarFor(lang, openSlug, pages) {
   return groups.map((group) => ({
     label: group.label[lang],
     items: servers
@@ -256,7 +264,7 @@ export function sidebarFor(lang, openSlug) {
         server.slug === openSlug
           ? {
               label: server.name[lang],
-              items: [{ label: ui[lang].overview, link: `${baseOf(server)}/` }, ...sectionsOf(server, lang)],
+              items: [{ label: ui[lang].overview, link: `${baseOf(server)}/` }, ...sectionsOf(server, lang, pages)],
             }
           : { label: server.name[lang], link: `${baseOf(server)}/` },
       ),
