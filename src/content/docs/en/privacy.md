@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Effective date: 2 December 2026. [Русская версия](/privacy/).
+Effective date: 11 December 2026. [Русская версия](/privacy/).
 
 This policy covers the open-source MCP servers published by A1 (the [A1-x-Tech](https://github.com/A1-x-Tech) organization on GitHub and the corresponding npm packages) and the a1x.tech website. The short version: A1 servers run entirely on your device, your credentials and your content never pass through A1 infrastructure, and A1 has no access to your accounts.
 
