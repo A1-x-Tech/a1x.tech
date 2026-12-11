@@ -1,3 +1,4 @@
+import { satteri } from '@astrojs/markdown-satteri'
 import starlight from '@astrojs/starlight'
 import { defineConfig } from 'astro/config'
 import { metrikaScript } from './src/data/metrika.mjs'
@@ -18,7 +19,8 @@ const sidebar = groups.map((group) => ({
 export default defineConfig({
   site: 'https://a1x.tech',
   // Текст переносится как есть: без замены прямых кавычек и апострофов на типографские.
-  markdown: { smartypants: false },
+  // Обработчик Markdown — тот же, что Astro ставит по умолчанию; остальная разметка, включая таблицы, остаётся включённой.
+  markdown: { processor: satteri({ features: { smartPunctuation: false } }) },
   // Входа в документацию отдельной страницей нет: /docs/ и /en/docs/ ведут к карточкам серверов на главной.
   redirects: {
     '/docs': '/#products',
