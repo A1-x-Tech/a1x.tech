@@ -1,0 +1,297 @@
+/* Цвета сайта: тёплые серые и оранжевый акцент в двух темах.
+   Starlight берёт цвета из переменных --sl-color-*; здесь они заданы заново.
+   Стили Starlight лежат в слоях каскада, поэтому правила этого файла перекрывают их без повышения веса селектора.
+   Правило без слоя перекрывает и состояния Starlight (наведение, фокус) у того же свойства — состояния заданы здесь же.
+   В светлой теме шкала серых у Starlight перевёрнута: --sl-color-white — самый тёмный цвет, --sl-color-black — фон страницы.
+   Шапка и боковое меню стоят на фоне страницы и отделены линиями. */
+
+:root {
+  /* Акцент — один оранжевый в обеих темах: открытая страница в меню и оглавлении, значки, подчёркивание ссылок. */
+  --a1-accent: #fc5000;
+  /* Заливка главной кнопки: тот же оранжевый, но светлее и спокойнее. */
+  --a1-accent-soft: #ff8c5a;
+  --a1-on-accent: #ffffff;
+}
+
+/* Тёмная тема. Текст и подписи — одного цвета. Контраст с фоном: заголовки — 11,6, текст и подписи — 5,9, акцент — 4,5. */
+:root,
+::backdrop {
+  --sl-color-white: #e6e0de;
+  --sl-color-gray-1: #d5d0ce;
+  --sl-color-gray-2: #a6a09e;
+  --sl-color-gray-3: #a6a09e;
+  --sl-color-gray-4: #77726f;
+  --sl-color-gray-5: #4a4644;
+  --sl-color-gray-6: #363533;
+  --sl-color-black: #262625;
+
+  /* Подложка открытой страницы в меню: акцент, смешанный с фоном один к девяти. */
+  --sl-color-accent-low: #3b2a21;
+  --sl-color-accent: var(--a1-accent);
+  --sl-color-accent-high: var(--a1-accent);
+
+  --sl-color-bg-nav: var(--sl-color-black);
+  --sl-color-bg-sidebar: var(--sl-color-black);
+  /* Линия под шапкой и справа от бокового меню. */
+  --sl-color-hairline-shade: var(--sl-color-gray-6);
+
+  /* Затемнение страницы под окном поиска — одно в обеих темах. У Starlight оно сине-серое. */
+  --sl-color-backdrop-overlay: rgb(0 0 0 / 0.4);
+
+  /* Подложка строки под курсором: пункт меню, результат поиска. */
+  --a1-row-hover: rgb(230 224 222 / 0.05);
+  /* Заливка поля поиска в шапке. */
+  --a1-field-fill: rgb(255 255 255 / 0.03);
+  /* Рамка поля в окне поиска. */
+  --a1-field-line: rgb(255 255 255 / 0.1);
+  /* Линия слева от оглавления. */
+  --a1-toc-line: rgb(255 255 255 / 0.1);
+  /* Рамка карточек: «Предыдущая» и «Следующая», карточки на главной, плашка «Подключить MCP-сервер». На тёмном фоне — светлая линия. */
+  --a1-card-line: rgb(255 255 255 / 0.1);
+}
+
+/* Светлая тема. Контраст с фоном: заголовки — 16,5, текст — 9,7, подписи — 4,5, акцент — 3,2. */
+:root[data-theme='light'],
+[data-theme='light'] ::backdrop {
+  --sl-color-white: #1e1916;
+  --sl-color-gray-1: #2d2725;
+  --sl-color-gray-2: #46403e;
+  --sl-color-gray-3: #77726f;
+  --sl-color-gray-4: #a6a09e;
+  --sl-color-gray-5: #d5d0ce;
+  --sl-color-gray-6: #ece6e3;
+  --sl-color-gray-7: #f6f0ed;
+  --sl-color-black: #fdf8f6;
+
+  --sl-color-accent-high: #7a2600;
+  --sl-color-accent: var(--a1-accent);
+  --sl-color-accent-low: #fde7dd;
+
+  --sl-color-bg-nav: var(--sl-color-black);
+  --sl-color-bg-sidebar: var(--sl-color-black);
+  --sl-color-hairline-shade: #f5f0ee;
+
+  --a1-row-hover: rgb(87 82 79 / 0.05);
+  --a1-field-fill: rgb(17 12 10 / 0.03);
+  --a1-field-line: #e6e0de;
+  --a1-toc-line: rgb(17 12 10 / 0.05);
+  --a1-card-line: rgb(230 224 222 / 0.7);
+}
+
+/* Печать — всегда светлой палитрой, как у Starlight: тёмная тема на бумаге дала бы бледный текст на белом.
+   Значения те же, что в светлой теме выше. */
+@media print {
+  :root {
+    --sl-color-white: #1e1916;
+    --sl-color-gray-1: #2d2725;
+    --sl-color-gray-2: #46403e;
+    --sl-color-gray-3: #77726f;
+    --sl-color-gray-4: #a6a09e;
+    --sl-color-gray-5: #d5d0ce;
+    --sl-color-gray-6: #ece6e3;
+    --sl-color-gray-7: #f6f0ed;
+    --sl-color-black: #fdf8f6;
+
+    --sl-color-accent-high: #7a2600;
+    --sl-color-accent: var(--a1-accent);
+    --sl-color-accent-low: #fde7dd;
+
+    --sl-color-bg-nav: var(--sl-color-black);
+    --sl-color-bg-sidebar: var(--sl-color-black);
+    --sl-color-hairline-shade: #f5f0ee;
+
+    --a1-row-hover: rgb(87 82 79 / 0.05);
+    --a1-field-fill: rgb(17 12 10 / 0.03);
+    --a1-field-line: #e6e0de;
+    --a1-toc-line: rgb(17 12 10 / 0.05);
+    --a1-card-line: rgb(230 224 222 / 0.7);
+  }
+}
+
+/* Обводка фокуса с клавиатуры — цвета акцента. Отступ обводки остаётся тем, что задал Starlight. */
+:focus-visible {
+  outline: 2px solid var(--a1-accent);
+}
+
+/* Без линии под заголовком страницы и слева от оглавления. */
+.content-panel + .content-panel {
+  border-top: 0;
+}
+.right-sidebar {
+  border-inline-start: 0;
+}
+
+/* Ссылка в тексте страницы: текст цвета заголовков, подчёркивание цвета акцента. По наведению линия толще.
+   Starlight красит акцентом сам текст ссылки. Кнопки и значок ссылки на заголовок правило не трогает. */
+.sl-markdown-content a:not(:where(.not-content *, .sl-link-button, .sl-anchor-link)),
+.sl-markdown-content a:hover:not(:where(.not-content *, .sl-link-button, .sl-anchor-link)) {
+  color: var(--sl-color-white);
+  text-decoration-color: var(--a1-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+.sl-markdown-content a:hover:not(:where(.not-content *, .sl-link-button, .sl-anchor-link)) {
+  text-decoration-thickness: 2px;
+}
+
+/* Пункт бокового меню под курсором: серая подложка. Starlight меняет только цвет текста. */
+.sidebar-content .top-level a:hover {
+  background-color: var(--a1-row-hover);
+}
+
+/* Открытая страница в боковом меню: светлая подложка цвета акцента и текст цвета акцента.
+   Starlight заливает строку акцентом целиком. */
+.sidebar-content .top-level a[aria-current='page'],
+.sidebar-content .top-level a[aria-current='page']:hover,
+.sidebar-content .top-level a[aria-current='page']:focus {
+  background-color: var(--sl-color-accent-low);
+  color: var(--sl-color-text-accent);
+}
+
+/* Оглавление «На этой странице»: слева линия, у текущего раздела она цвета акцента.
+   Скругление ссылки снято, чтобы линия шла без разрывов. */
+starlight-toc a {
+  border-inline-start: 1px solid var(--a1-toc-line);
+  border-radius: 0;
+}
+starlight-toc a[aria-current='true'] {
+  border-inline-start-color: var(--a1-accent);
+}
+
+/* Главная кнопка: спокойная заливка, белый текст. */
+.sl-link-button.primary,
+.sl-link-button.primary:hover {
+  background: var(--a1-accent-soft);
+  border-color: var(--a1-accent-soft);
+  color: var(--a1-on-accent);
+}
+.sl-link-button.primary:hover {
+  opacity: 0.9;
+}
+
+/* Кнопка с рамкой под курсором: рамка цвета акцента. */
+.sl-link-button.secondary:hover {
+  border-color: var(--a1-accent);
+}
+
+/* «Предыдущая» и «Следующая»: прозрачная карточка с тонкой рамкой, без тени. По наведению рамка заметнее. */
+.pagination-links a {
+  background: transparent;
+  border-color: var(--a1-card-line);
+  box-shadow: none;
+}
+.pagination-links a:hover {
+  border-color: var(--sl-color-gray-5);
+}
+
+/* Поле поиска в шапке: без рамки, с лёгкой заливкой; подсказка клавиш — текстом, без плашки.
+   На телефоне на месте поля стоит значок, его правило не трогает. */
+@media (min-width: 50rem) {
+  site-search button[data-open-modal] {
+    border-color: transparent;
+    background-color: var(--a1-field-fill);
+    color: var(--sl-color-gray-3);
+  }
+  site-search button[data-open-modal]:hover {
+    border-color: transparent;
+    color: var(--sl-color-white);
+  }
+  site-search button[data-open-modal] > kbd {
+    background-color: transparent;
+  }
+}
+
+/* Окно поиска: цвета страницы, с мягкой тенью; страница позади затемнена, но не размыта. */
+site-search dialog {
+  background-color: var(--sl-color-black);
+  border-color: var(--sl-color-hairline-shade);
+  box-shadow:
+    0 6px 14px rgb(0 0 0 / 0.02),
+    0 25px 25px rgb(0 0 0 / 0.02),
+    0 57px 34px rgb(0 0 0 / 0.01);
+}
+site-search dialog::backdrop {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Окно поиска — плавающая панель на экране любой ширины: от краёв экрана отступает, шириной не больше 640 px, высотой по содержимому.
+   Starlight на узком экране растягивает окно на весь экран.
+   Пока запрос пуст, окно — строка с полем: поле стоит в 6 px от краёв окна.
+   Строки результатов и кнопка «Загрузить ещё» идут на ту же ширину, что и поле; текст о числе результатов отступает, как текст в строках. */
+site-search dialog {
+  margin: 1.375rem auto auto;
+  width: calc(100% - 2rem);
+  max-width: 40rem;
+  height: max-content;
+  min-height: 0;
+  max-height: calc(100% - 2.375rem);
+}
+site-search .dialog-frame {
+  padding: 0.375rem;
+}
+#starlight__search .pagefind-ui__message {
+  padding-inline: 0.75rem;
+}
+@media (min-width: 40rem) {
+  site-search dialog {
+    margin-block-start: 1.875rem;
+    width: calc(100% - 3rem);
+    max-height: calc(100% - 3.375rem);
+  }
+}
+@media (min-width: 48rem) {
+  site-search dialog {
+    margin-block-start: 3.375rem;
+    max-height: calc(100% - 6.375rem);
+  }
+}
+
+/* Кнопка «Отменить» на узком экране стоит справа от поля; на широком экране её нет.
+   Место под кнопку рассчитано на её подпись: от поля и от края окна подпись отделяют 12 px. */
+#starlight__search {
+  --sl-search-cancel-space: 5.8125rem;
+}
+site-search button[data-close-modal] {
+  padding-inline: 0.75rem 0.375rem;
+}
+@media (min-width: 50rem) {
+  #starlight__search {
+    --sl-search-cancel-space: 0px;
+  }
+}
+
+/* Поле в окне поиска: тонкая рамка, она не меняется и в фокусе; кольца нет. Окно открывается с курсором в поле.
+   Starlight красит рамку в фокусе акцентом. */
+#starlight__search {
+  --pagefind-ui-border: var(--a1-field-line);
+}
+#starlight__search .pagefind-ui__search-input:focus {
+  --pagefind-ui-border: var(--a1-field-line);
+  outline: none;
+}
+
+/* Результаты поиска: строки без подложки. Под курсором — серая подложка; в фокусе с клавиатуры — ещё и обводка
+   цвета акцента вокруг всей строки, поэтому у самой ссылки обводки нет. */
+#starlight__search .pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)),
+#starlight__search .pagefind-ui__result-nested {
+  background-color: transparent;
+}
+#starlight__search .pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)):hover,
+#starlight__search .pagefind-ui__result-nested:hover {
+  background-color: var(--a1-row-hover);
+  outline: none;
+}
+#starlight__search .pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)):focus-within,
+#starlight__search .pagefind-ui__result-nested:focus-within {
+  background-color: var(--a1-row-hover);
+  outline: 1px solid var(--a1-accent);
+}
+#starlight__search .pagefind-ui__result-link:focus-visible {
+  outline: none;
+}
+
+/* Совпадение с запросом в результатах поиска — цветом акцента. */
+#starlight__search mark {
+  color: var(--a1-accent);
+}

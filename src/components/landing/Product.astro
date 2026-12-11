@@ -1,0 +1,62 @@
+---
+// Карточка MCP-сервера на главной. Ведёт на документацию на сайте;
+// если документации нет — на репозиторий на GitHub, тогда у названия стрелка и ссылка открывается в новой вкладке.
+import { Icon } from '@astrojs/starlight/components'
+
+interface Props {
+  title: string
+  href: string
+  repo: string
+}
+const { title, href, repo } = Astro.props
+const external = /^https?:\/\//.test(href)
+---
+
+<a class="product" href={href} {...external ? { target: '_blank', rel: 'noopener' } : {}}>
+  <span class="product__title">
+    {title}
+    {external && <Icon name="external" size="1rem" class="product__arrow" />}
+  </span>
+  <span class="product__body"><slot /></span>
+  <span class="product__repo">{repo}</span>
+</a>
+
+<style>
+  /* Карточка — прозрачная, с тонкой рамкой, без тени, как «Предыдущая» и «Следующая». По наведению рамка заметнее. */
+  .product {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--a1-card-line);
+    border-radius: var(--a1-radius);
+    text-decoration: none;
+  }
+  .product:hover {
+    border-color: var(--sl-color-gray-5);
+  }
+  .product__title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    color: var(--sl-color-white);
+    font-size: var(--sl-text-lg);
+    font-weight: 600;
+    line-height: var(--sl-line-height-headings);
+  }
+  .product__arrow {
+    flex-shrink: 0;
+    color: var(--sl-color-gray-3);
+  }
+  .product__body {
+    flex-grow: 1;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+  }
+  .product__repo {
+    color: var(--sl-color-gray-3);
+    font-family: var(--__sl-font-mono);
+    font-size: var(--sl-text-xs);
+  }
+</style>

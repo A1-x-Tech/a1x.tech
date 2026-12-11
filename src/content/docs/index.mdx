@@ -1,0 +1,132 @@
+---
+title: "MCP-серверы и агентские скилы для реальных бизнес-систем"
+description: "A1 — инженерная AI-компания: открытые MCP-серверы для Яндекса, Google, VK, Авито и Yango, агентские скилы для повторяемых задач, внедрение AI в бизнес-процессы."
+template: splash
+# Заголовок окна и текст для ссылок в соцсетях — как на прежнем сайте.
+head:
+  - tag: title
+    content: "A1 — MCP-серверы и агентские скилы для маркетинга, аналитики и e-commerce"
+  - tag: meta
+    attrs: { property: og:title, content: "A1 — MCP-серверы и агентские скилы для маркетинга, аналитики и e-commerce" }
+  - tag: meta
+    attrs: { name: twitter:title, content: "A1 — MCP-серверы и агентские скилы" }
+  - tag: meta
+    attrs: { name: twitter:description, content: "Открытые MCP-серверы и агентские скилы, которые подключают AI-агентов к рекламным, аналитическим и e-commerce системам. Открытый код, MIT, npm." }
+  - tag: script
+    attrs: { type: application/ld+json }
+    content: "{\"@context\": \"https://schema.org\", \"@type\": \"Organization\", \"name\": \"A1\", \"alternateName\": \"A1 x Tech\", \"description\": \"Инженерная AI-компания: MCP-серверы, агентские скилы и рабочие процессы.\", \"url\": \"https://a1x.tech/\", \"sameAs\": [\"https://github.com/A1-x-Tech\", \"https://github.com/askads\"]}"
+hero:
+  title: "MCP-серверы и агентские скилы для реальных бизнес-систем"
+  tagline: "Мы связываем AI-агентов с рекламными, аналитическими и e-commerce платформами — через MCP-серверы, агентские скилы и рабочие процессы. Открытый код, MIT, npm-пакеты, документация в каждом репозитории."
+  actions:
+    - text: "Смотреть репозитории"
+      link: "https://github.com/orgs/A1-x-Tech/repositories"
+      icon: github
+      variant: primary
+      attrs: { target: _blank, rel: noopener }
+    - text: "Документация и скилы"
+      link: "#products"
+      icon: open-book
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkButton } from '@astrojs/starlight/components'
+import Kicker from '../../components/landing/Kicker.astro'
+import GroupTitle from '../../components/landing/GroupTitle.astro'
+import ProductGrid from '../../components/landing/ProductGrid.astro'
+import Product from '../../components/landing/Product.astro'
+import SkillCard from '../../components/landing/SkillCard.astro'
+
+<Kicker>Что мы делаем</Kicker>
+
+<CardGrid>
+  <Card title="MCP-серверы">Дают агенту структурированный доступ к внешним инструментам, данным и сервисам — с понятными интерфейсами и предсказуемыми ошибками.</Card>
+  <Card title="Агентские скилы">MCP-сервер даёт доступ, скил — порядок действий: какие шаги и в какой последовательности.</Card>
+  <Card title="Рабочие процессы">Собирают модели, инструменты и бизнес-системы в надёжный сквозной процесс, который вписывается в то, как компания уже работает.</Card>
+</CardGrid>
+
+<Kicker>Продукты</Kicker>
+
+<h2 id="products">MCP-серверы для Яндекса, Yango, Google, VK и Авито</h2>
+
+Каждый сервер — отдельный репозиторий с тестами, лицензией MIT и npm-пакетом. Подключается к Claude, Cursor, Codex и другим AI-клиентам. Карточка открывает документацию возможностей: страница на каждый инструмент, код — на GitHub.
+
+<GroupTitle count="08">Яндекс</GroupTitle>
+
+<ProductGrid>
+  <Product title="Яндекс Директ" href="/docs/yandex-direct/" repo="askads/mcp-yandex-direct">Контекстная реклама: кампании, группы, ставки, объявления и статистика.</Product>
+  <Product title="Яндекс Метрика" href="/docs/yandex-metrica/" repo="askads/mcp-yandex-metrica">Веб-аналитика: посещаемость, источники трафика, поведение и конверсии по целям.</Product>
+  <Product title="Яндекс Вордстат" href="/docs/yandex-wordstat/" repo="askads/mcp-yandex-wordstat">Статистика поисковых запросов: частотность, похожие фразы, динамика и регионы.</Product>
+  <Product title="Яндекс Вебмастер" href="https://github.com/askads/mcp-yandex-webmaster" repo="askads/mcp-yandex-webmaster">Индексация, поисковые запросы, sitemap, диагностика сайта и внешние ссылки.</Product>
+  <Product title="Яндекс Аудитории" href="/docs/yandex-audience/" repo="A1-x-Tech/mcp-yandex-audience">Сегменты, пиксели и похожие аудитории для таргетинга.</Product>
+  <Product title="Яндекс Товары" href="/docs/yandex-merchants/" repo="A1-x-Tech/mcp-yandex-merchants">Фиды, товарные предложения и цены в merchants.yandex.ru.</Product>
+  <Product title="Яндекс Доставка" href="/docs/yandex-dostavka/" repo="A1-x-Tech/mcp-yandex-dostavka">Расчёт стоимости, заявки и трекинг отправлений.</Product>
+  <Product title="Яндекс KIT" href="https://github.com/ztemerbekov/a1-yandex-kit-skills" repo="ztemerbekov/a1-yandex-kit-skills">Магазин на kit.yandex.ru: каталог, заказы, акции и вебхуки — MCP-сервер и одиннадцать скилов.</Product>
+</ProductGrid>
+
+<GroupTitle count="02">Yango</GroupTitle>
+
+<ProductGrid>
+  <Product title="Yango Tech Retail" href="/en/docs/yango-retail/" repo="A1-x-Tech/mcp-yango-retail">Продуктовый ритейл: заказы, товары, цены, остатки и магазины.</Product>
+  <Product title="Yango Delivery" href="/en/docs/yango-delivery/" repo="A1-x-Tech/mcp-yango-delivery">B2B экспресс-доставка: расчёт цены, заявки и трекинг.</Product>
+</ProductGrid>
+
+<GroupTitle count="17">Google</GroupTitle>
+
+**A1 MCP** — это имя, которое Google показывает на экране согласия, когда вы подключаете один из этих серверов через встроенный вход. Токены остаются на вашем устройстве, A1 ничего не получает. [Политика конфиденциальности](/privacy/).
+
+<ProductGrid>
+  <Product title="Google Search Console" href="/en/docs/google-search-console/" repo="A1-x-Tech/mcp-google-search-console">Поисковая аналитика, карты сайта, инспекция URL и управление сайтами.</Product>
+  <Product title="Google Merchant Center" href="/en/docs/google-merchants/" repo="A1-x-Tech/mcp-google-merchants">Товары, источники данных, промоакции, конкурентность цен и отчёты.</Product>
+  <Product title="Google Business Profile" href="/en/docs/google-business/" repo="A1-x-Tech/mcp-google-business">Точки, отзывы, публикации и метрики эффективности.</Product>
+  <Product title="Google Tag Manager" href="/en/docs/google-tagmanager/" repo="A1-x-Tech/mcp-google-tagmanager">Аккаунты, контейнеры, рабочие области, теги, триггеры и переменные (API v2).</Product>
+  <Product title="Google Forms" href="/en/docs/google-forms/" repo="A1-x-Tech/mcp-google-forms">Создание форм, управление вопросами и чтение ответов.</Product>
+  <Product title="Chrome UX Report" href="/en/docs/google-crux/" repo="A1-x-Tech/mcp-google-crux">Core Web Vitals по реальным пользователям (LCP, INP, CLS) и история за 40 недель для любого origin.</Product>
+  <Product title="Google Docs" href="/en/docs/google-docs/" repo="A1-x-Tech/mcp-google-docs">Чтение и правка документов: текст, стили, таблицы, картинки и комментарии.</Product>
+  <Product title="Google Sheets" href="/en/docs/google-sheets/" repo="A1-x-Tech/mcp-google-sheets">Таблицы: чтение и запись диапазонов, форматирование, диаграммы и доступы.</Product>
+  <Product title="Google Slides" href="/en/docs/google-slides/" repo="A1-x-Tech/mcp-google-slides">Презентации: слайды, текст, фигуры, таблицы, заметки докладчика и экспорт.</Product>
+  <Product title="Google Drive" href="/en/docs/google-drive/" repo="A1-x-Tech/mcp-google-drive">Файлы: поиск, загрузка, экспорт, доступы и комментарии.</Product>
+  <Product title="Gmail" href="/en/docs/google-gmail/" repo="A1-x-Tech/mcp-google-gmail">Почта: поиск, чтение и отправка писем, черновики и ярлыки.</Product>
+  <Product title="Google Calendar" href="/en/docs/google-calendar/" repo="A1-x-Tech/mcp-google-calendar">События, участники, Google Meet, повторения и статус занятости.</Product>
+  <Product title="Google Chat" href="/en/docs/google-chat/" repo="A1-x-Tech/mcp-google-chat">Пространства, сообщения, треды, реакции и участники.</Product>
+  <Product title="Google Contacts" href="/en/docs/google-contacts/" repo="A1-x-Tech/mcp-google-contacts">Контакты и группы: поиск, создание, обновление и пакетные операции.</Product>
+  <Product title="Google Tasks" href="/en/docs/google-tasks/" repo="A1-x-Tech/mcp-google-tasks">Списки задач: сроки, заметки, подзадачи и отметки о выполнении.</Product>
+  <Product title="Google Apps Script" href="/en/docs/google-apps-script/" repo="A1-x-Tech/mcp-google-apps-script">Скрипт-проекты: код, версии, деплойменты и запуск функций.</Product>
+  <Product title="Google Custom Search" href="/en/docs/google-custom-search/" repo="A1-x-Tech/mcp-google-custom-search">Поиск по вебу и картинкам через Programmable Search Engine.</Product>
+</ProductGrid>
+
+<GroupTitle count="02">VK и Авито</GroupTitle>
+
+<ProductGrid>
+  <Product title="VK Ads" href="https://github.com/askads/mcp-vk-ads" repo="askads/mcp-vk-ads">Кампании, группы, объявления и статистика VK Ads.</Product>
+  <Product title="Авито Реклама" href="/docs/avito-ads/" repo="A1-x-Tech/mcp-avito-ads">Кампании, группы, ставки, бюджеты, статистика и ОРД-договоры.</Product>
+</ProductGrid>
+
+<Kicker>Скилы</Kicker>
+
+<h2 id="skills">Наборы навыков для агента, по платформам</h2>
+
+Скил — записанная процедура: когда её применять, что прочитать, что изменить и чего не делать без явной команды владельца. Агент выполняет её одинаково каждый раз.
+
+Скилы собраны в наборы по платформам. Каждый набор — отдельный репозиторий: сами скилы, описание каждого и инструкция по подключению.
+
+<ProductGrid>
+  <SkillCard title="Яндекс KIT" count="11 скилов" docs="https://github.com/ztemerbekov/a1-yandex-kit-skills/tree/main/skills" docsLabel="Документация">Магазин на kit.yandex.ru: каталог и цены, заказы, акции и промокоды, вебхуки, аудит каталога, готовность к запуску и ежедневная операционка.</SkillCard>
+  <SkillCard title="Яндекс Директ" count="в работе">Кампании, ставки и объявления: проверки перед запуском, регулярные правки и отчётность по эффективности.</SkillCard>
+</ProductGrid>
+
+На очереди — Метрика, Вордстат, VK Ads, Авито Реклама и Google Search Console.
+
+<Kicker>Внедрение AI</Kicker>
+
+## Сначала считаем, где AI окупается
+
+Разбираем, как работает подразделение, какие инструменты применимы и какой отдачи от них ждать — до того, как вкладывать время и бюджет. Если для решения нужен MCP-сервер, скил, рабочий процесс или интеграция — делаем сами.
+
+<Kicker>Контакты</Kicker>
+
+## Связаться
+
+Планируете интеграцию агента или решаете, где AI уместен в вашем бизнесе — напишите в Telegram. Сразу укажите систему и задачу.
+
+<LinkButton href="https://t.me/zaharleto" variant="primary" icon="telegram" iconPlacement="start" target="_blank" rel="noopener">Telegram</LinkButton>

@@ -1,0 +1,36 @@
+---
+// Подвал Starlight и под ним строка о компании со ссылкой на политику конфиденциальности — как на прежнем сайте.
+import Default from '@astrojs/starlight/components/Footer.astro'
+
+const { lang } = Astro.locals.starlightRoute
+const text =
+  lang === 'en'
+    ? { about: 'A1 · MCP servers, agent skills and agent workflows. MIT.', privacy: 'Privacy policy', href: '/en/privacy/' }
+    : { about: 'A1 · MCP-серверы, агентские скилы и рабочие процессы. MIT.', privacy: 'Политика конфиденциальности', href: '/privacy/' }
+---
+
+<Default />
+<div class="site-footer">
+  <span>{text.about}</span>
+  <a href={text.href}>{text.privacy}</a>
+</div>
+
+<style>
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--sl-color-hairline);
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+  }
+  .site-footer a {
+    color: var(--sl-color-gray-3);
+  }
+  .site-footer a:hover {
+    color: var(--sl-color-white);
+  }
+</style>

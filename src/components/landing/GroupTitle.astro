@@ -1,0 +1,19 @@
+---
+// Заголовок группы серверов на главной и число серверов в ней: «Яндекс 08».
+import { Badge } from '@astrojs/starlight/components'
+
+interface Props {
+  count: string
+}
+const { count } = Astro.props
+---
+
+<h3 class="group-title"><slot /> <Badge text={count} variant="default" /></h3>
+
+<style>
+  .group-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+</style>

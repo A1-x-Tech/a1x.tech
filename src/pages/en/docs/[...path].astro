@@ -1,0 +1,12 @@
+---
+// Документация серверов на английском: /en/docs/<сервер>/ и /en/docs/<сервер>/<инструмент>/.
+import CapabilityPage from '../../../components/CapabilityPage.astro'
+import { capabilityPaths } from '../../../lib/capabilities.mjs'
+
+export function getStaticPaths() {
+  return capabilityPaths('en')
+}
+const { slug, file } = Astro.props
+---
+
+<CapabilityPage slug={slug} file={file} />
