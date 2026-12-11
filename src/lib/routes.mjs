@@ -5,3 +5,6 @@ export const isCapabilityPage = (id) => /^(en\/)?docs\//.test(id)
 
 /** Главная: '' или 'en'. */
 export const isHome = (id) => id === '' || id === 'en'
+
+/** Политика конфиденциальности: privacy или en/privacy. */
+export const isPrivacy = (id) => id === 'privacy' || id === 'en/privacy'
