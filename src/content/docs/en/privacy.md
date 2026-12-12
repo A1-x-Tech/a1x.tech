@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Effective date: 11 December 2026. [Русская версия](/privacy/).
+Effective date: 12 December 2026. [Русская версия](/privacy/).
 
 This policy covers the open-source MCP servers published by A1 (the [A1-x-Tech](https://github.com/A1-x-Tech) organization on GitHub and the corresponding npm packages) and the a1x.tech website. The short version: A1 servers run entirely on your device, your credentials and your content never pass through A1 infrastructure, and A1 has no access to your accounts.
 
@@ -46,7 +46,7 @@ Servers for Yandex, Avito, VK, Shopify and Yango follow the same principles: API
 You stay in control at all times:
 
 - disconnect a server in your AI client — it stops running entirely;
-- revoke a server's Google access at [myaccount.google.com/permissions](https://myaccount.google.com/permissions) (or the equivalent page of the platform), or use the server's logout tool where available — it revokes the token at the platform and deletes the local token file;
+- revoke a server's Google access at [myaccount.google.com/permissions](https://myaccount.google.com/permissions) (or the equivalent page of the platform), or use the server's logout tool where available — it deletes the local token file. The Google servers' logout does not revoke access at Google: Google revokes access for all servers signed in through the same app at once, so use the permissions page for that;
 - delete the local configuration files of a server at any time — they are plain files in your user profile.
 
 Since A1 stores nothing, there is nothing else to delete on our side.
